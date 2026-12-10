@@ -73,66 +73,113 @@ td,th{padding:10px;border-bottom:1px solid #40516a}
 </table>
 </div>
 
-<script>
-let seconds=60;
-let round=1;
-let selected=[];
 
-function choose(value){
- selected.push(value);
- document.getElementById("choice").innerText=
- "आपका चुनाव: "+selected.join(", ");
+let seconds = 60;
+let round = 1;
+
+let selectedColor = "";
+let selectedSize = "";
+
+let history = JSON.parse(
+  localStorage.getItem("gameHistory") || "[]"
+);
+
+function choose(value) {
+  if (["GREEN", "RED", "VIOLET"].includes(value)) {
+    selectedColor = value;
+  } else {
+    selectedSize = value;
+  }
+
+  document.getElementById("choice").innerText =
+    "Colour: " + (selectedColor || "नहीं चुना") +
+    " | Size: " + (selectedSize || "नहीं चुना");
 }
 
-function getColour(number){
- if(number===0 || number===5) return "VIOLET";
- if([1,3,7,9].includes(number)) return "GREEN";
- return "RED";
+function getColour(number) {
+  if (number === 0 || number === 5) return "VIOLET";
+  if ([1, 3, 7, 9].includes(number)) return "GREEN";
+  return "RED";
 }
 
-function makeResult(){
- const number=Math.floor(Math.random()*10);
- const colour=getColour(number);
- const size=number>=5?"BIG":"SMALL";
+function showHistory() {
+  const area = document.getElementById("history");
+  area.innerHTML = "";
 
- document.getElementById("result").innerText=
- "Number: "+number+
- " | Colour: "+colour+
- " | Size: "+size;
+  history.forEach(item => {
+    const row = document.createElement("tr");
 
- const row=document.createElement("tr");
- [round,number,colour,size].forEach(value=>{
-  const cell=document.createElement("td");
-  cell.innerText=value;
-  row.appendChild(cell);
- });
+    [item.round, item.number, item.color, item.size]
+      .forEach(value => {
+        const cell = document.createElement("td");
+        cell.innerText = value;
+        row.appendChild(cell);
+      });
 
- const history=document.getElementById("history");
- history.prepend(row);
-
- while(history.children.length>10){
-  history.removeChild(history.lastChild);
- }
-
- round++;
- selected=[];
- document.getElementById("choice").innerText=
- "अगले राउंड के लिए चुनाव करें";
+    area.appendChild(row);
+  });
 }
 
-function updateTimer(){
- seconds--;
- document.getElementById("timer").innerText=
- "00:"+String(seconds).padStart(2,"0");
+function makeResult() {
+  const number = Math.floor(Math.random() * 10);
+  const color = getColour(number);
+  const size = number >= 5 ? "BIG" : "SMALL";
 
- if(seconds<=0){
-  makeResult();
-  seconds=60;
- }
+  let message = "आपका चुनाव पूरा नहीं हुआ।";
+
+  if (selectedColor && selectedSize) {
+    message =
+      "Colour: " +
+      (selectedColor === color ? "सही" : "गलत") +
+      " | Size: " +
+      (selectedSize === size ? "सही" : "गलत");
+  }
+
+  document.getElementById("result").innerText =
+    "Number: " + number +
+    " | Colour: " + color +
+    " | Size: " + size +
+    " | " + message;
+
+  history.unshift({
+    round: round,
+    number: number,
+    color: color,
+    size: size
+  });
+
+  history = history.slice(0, 10);
+
+  localStorage.setItem(
+    "gameHistory",
+    JSON.stringify(history)
+  );
+
+  showHistory();
+
+  round++;
+  selectedColor = "";
+  selectedSize = "";
+
+  document.getElementById("choice").innerText =
+    "अगले राउंड के लिए चुनाव करें";
 }
 
-setInterval(updateTimer,1000);
-</script>
+function updateTimer() {
+  seconds--;
+
+  document.getElementById("timer").innerText =
+    "00:" + String(seconds).padStart(2, "0");
+
+  if (seconds <= 0) {
+    makeResult();
+    seconds = 60;
+  }
+}
+
+showHistory();
+setInterval(updateTimer, 1000);
+   
 
 </body>
 </html>
