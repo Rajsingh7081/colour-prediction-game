@@ -1,276 +1,368 @@
-
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Colour Game Demo</title>
+<meta name="theme-color" content="#101426">
+<title>Colour Game - Free Demo</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#101827;color:white;
- font-family:Arial;text-align:center
+ margin:0;
+ background:#101426;
+ color:#fff;
+ font-family:Arial,sans-serif;
 }
+
 header{
- background:#172b48;padding:22px;
- font-size:24px;font-weight:bold
+ background:#191f38;
+ padding:20px;
+ text-align:center;
+ border-bottom:2px solid #343b60;
 }
+
+header h1{
+ margin:0;
+ color:#a78bfa;
+ font-size:27px;
+}
+
+header p{
+ color:#aab0c8;
+ margin-bottom:0;
+}
+
+.container{
+ max-width:550px;
+ margin:auto;
+ padding:15px;
+}
+
 .card{
- background:#1d2d47;margin:18px 12px;
- padding:20px;border-radius:15px
+ background:#1b2340;
+ padding:20px;
+ margin-bottom:16px;
+ border-radius:16px;
+ border:1px solid #303a60;
 }
-#timer{font-size:38px;color:#facc15}
+
+h2{
+ font-size:19px;
+ margin-top:0;
+}
+
+.timer{
+ text-align:center;
+ font-size:43px;
+ color:#facc15;
+ font-weight:bold;
+ margin:12px;
+}
+
+.round{
+ text-align:center;
+ color:#aab0c8;
+}
+
+.buttons{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+
 button{
- border:0;padding:14px;margin:6px;
- border-radius:9px;color:white;
- font-size:16px;font-weight:bold
+ border:0;
+ padding:15px 5px;
+ border-radius:10px;
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
 }
+
 .green{background:#16a34a}
 .red{background:#dc2626}
 .violet{background:#9333ea}
 .big{background:#2563eb}
 .small{background:#ea580c}
-#result{font-size:21px;color:#facc15}
-table{width:100%;margin-top:15px}
-td,th{padding:10px;border-bottom:1px solid #40516a}
+
+button:active{
+ transform:scale(.97);
+}
+
+.size-buttons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.selection{
+ color:#facc15;
+ text-align:center;
+ margin-top:15px;
+}
+
+.result{
+ text-align:center;
+ color:#a78bfa;
+ font-size:19px;
+ line-height:1.8;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:13px;
+}
+
+th,td{
+ padding:12px 5px;
+ text-align:center;
+ border-bottom:1px solid #394361;
+}
+
+th{color:#a78bfa}
+
+footer{
+ background:#191f38;
+ text-align:center;
+ padding:22px 10px;
+ line-height:2.5;
+}
+
+footer a{
+ color:#c4b5fd;
+ text-decoration:none;
+ margin:5px;
+}
+
+.note{
+ color:#aab0c8;
+ font-size:12px;
+ line-height:1.6;
+}
 </style>
 </head>
+
 <body>
 
-<header>🎮 COLOUR GAME</header>
+<header>
+<h1>🎮 COLOUR GAME</h1>
+<p>Free Online Demo Game</p>
+</header>
+
+<div class="container">
 
 <div class="card">
-<h2>Free Demo Game</h2>
-<p>अगले रिजल्ट में समय बाकी</p>
-<div id="timer">01:00</div>
+<h2 style="text-align:center">⏳ Next Demo Result</h2>
+<div class="timer" id="timer">01:00</div>
+<p class="round" id="round">Round 1</p>
 </div>
 
 <div class="card">
-<h3>अपना Colour चुनें</h3>
+<h2>🎨 Choose Colour</h2>
+
+<div class="buttons">
 <button class="green" onclick="choose('GREEN')">GREEN</button>
 <button class="red" onclick="choose('RED')">RED</button>
 <button class="violet" onclick="choose('VIOLET')">VIOLET</button>
+</div>
 
-<h3>Big या Small चुनें</h3>
+<h2 style="margin-top:25px">📊 Choose Size</h2>
+
+<div class="size-buttons">
 <button class="big" onclick="choose('BIG')">BIG</button>
 <button class="small" onclick="choose('SMALL')">SMALL</button>
+</div>
 
-<p id="choice">अभी कोई चुनाव नहीं किया</p>
-<p id="result">डेमो रिजल्ट का इंतजार करें</p>
+<p class="selection" id="choice">
+अपना चुनाव करें
+</p>
+
+<p class="note" style="text-align:center">
+यह केवल मुफ्त मनोरंजन का डेमो गेम है।
+</p>
 </div>
 
 <div class="card">
-<h3>📋 Result History</h3>
+<h2>🏆 Latest Result</h2>
+<div class="result" id="result">
+अभी कोई रिजल्ट नहीं आया
+</div>
+</div>
+
+<div class="card">
+<h2>📋 Result History</h2>
+
+<div style="overflow-x:auto">
 <table>
 <thead>
 <tr>
-<th>Round</th><th>Number</th>
-<th>Colour</th><th>Size</th>
+<th>Round</th>
+<th>Number</th>
+<th>Colour</th>
+<th>Size</th>
 </tr>
 </thead>
 <tbody id="history"></tbody>
 </table>
 </div>
-
-
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Game Rules - Colour Game</title>
-<style>
-body{
- background:#101827;
- color:white;
- font-family:Arial;
- padding:20px;
- line-height:1.8;
-}
-main{
- max-width:650px;
- margin:auto;
- background:#1d2d47;
- padding:22px;
- border-radius:15px;
-}
-h1,h2{color:#38bdf8}
-a{color:#38bdf8}
-</style>
-</head>
-<body>
-<main>
-<h1>🎮 Game Rules</h1>
-
-<h2>1. गेम का उद्देश्य</h2>
-<p>यह गेम केवल मुफ्त मनोरंजन के लिए बनाया गया है।</p>
-
-<h2>2. कलर चयन</h2>
-<p>यूजर GREEN, RED और VIOLET में से विकल्प चुन सकते हैं।</p>
-
-<h2>3. Big और Small</h2>
-<p>0 से 4 तक SMALL और 5 से 9 तक BIG माना जाएगा।</p>
-
-<h2>4. गेम रिजल्ट</h2>
-<p>हर डेमो राउंड में नंबर और कलर कंप्यूटर द्वारा
-रैंडम तरीके से चुने जाते हैं।</p>
-
-<h2>5. जरूरी सूचना</h2>
-<p>इस गेम में कोई असली पैसा, दांव,
-जमा या निकासी की सुविधा नहीं है।
-पिछले रिजल्ट भविष्य के रिजल्ट की गारंटी नहीं देते।</p>
-
-<a href="index.html">🏠 Home पर वापस जाएँ</a>
-</main>
-</body>
-</html>
- 
-   
-
-</body>
-</html>
-
-
-<header>🎮 COLOUR GAME</header>
-
-<div class="card">
-<h2>1 Minute Demo Game</h2>
-<p>अगला राउंड</p>
-<div id="timer">01:00</div>
-<p>केवल फ्री मनोरंजन डेमो</p>
 </div>
 
 <div class="card">
-<h3>अपना कलर चुनें</h3>
-<button class="green" onclick="choose('GREEN')">GREEN</button>
-<button class="red" onclick="choose('RED')">RED</button>
-<button class="violet" onclick="choose('VIOLET')">VIOLET</button>
-
-<h3>Big या Small चुनें</h3>
-<button class="big" onclick="choose('BIG')">BIG</button>
-<button class="small" onclick="choose('SMALL')">SMALL</button>
-
-<p id="choice">आपने अभी कुछ नहीं चुना</p>
-<p id="result">रिजल्ट का इंतजार करें</p>
+<h2>📖 Game Information</h2>
+<p class="note">
+यह एक मुफ्त Random Demo Game है।
+हर राउंड में 0 से 9 तक एक नंबर
+Random तरीके से चुना जाता है।
+</p>
+<p class="note">
+0 और 5 = Violet<br>
+1, 3, 7, 9 = Green<br>
+2, 4, 6, 8 = Red<br>
+0–4 = Small<br>
+5–9 = Big
+</p>
 </div>
 
-<div class="card">
-<h3>📋 Result History</h3>
-<table>
-<thead>
-<tr><th>Round</th><th>Number</th><th>Colour</th><th>Size</th></tr>
-</thead>
-<tbody id="history"></tbody>
-</table>
 </div>
 
-let seconds = 60;
-let round = 1;
+<footer>
+<h3>COLOUR GAME</h3>
 
-let selectedColor = "";
-let selectedSize = "";
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="rules.html">Game Rules</a>
 
-let history = JSON.parse(
-  localStorage.getItem("gameHistory") || "[]"
+<p class="note">
+© 2026 Colour Game
+</p>
+</footer>
+
+<script>
+let seconds=60;
+let round=1;
+let selectedColor="";
+let selectedSize="";
+
+let history=JSON.parse(
+ localStorage.getItem("gameHistory")||"[]"
 );
 
-function choose(value) {
-  if (["GREEN", "RED", "VIOLET"].includes(value)) {
-    selectedColor = value;
-  } else {
-    selectedSize = value;
-  }
+function choose(value){
 
-  document.getElementById("choice").innerText =
-    "Colour: " + (selectedColor || "नहीं चुना") +
-    " | Size: " + (selectedSize || "नहीं चुना");
+ if(["GREEN","RED","VIOLET"].includes(value)){
+  selectedColor=value;
+ }else{
+  selectedSize=value;
+ }
+
+ document.getElementById("choice").innerText=
+ "Colour: "+(selectedColor||"नहीं चुना")+
+ " | Size: "+(selectedSize||"नहीं चुना");
 }
 
-function getColour(number) {
-  if (number === 0 || number === 5) return "VIOLET";
-  if ([1, 3, 7, 9].includes(number)) return "GREEN";
-  return "RED";
+function getColour(number){
+
+ if(number===0||number===5)return "VIOLET";
+
+ if([1,3,7,9].includes(number))return "GREEN";
+
+ return "RED";
 }
 
-function showHistory() {
-  const area = document.getElementById("history");
-  area.innerHTML = "";
+function showHistory(){
 
-  history.forEach(item => {
-    const row = document.createElement("tr");
+ const area=document.getElementById("history");
+ area.innerHTML="";
 
-    [item.round, item.number, item.color, item.size]
-      .forEach(value => {
-        const cell = document.createElement("td");
-        cell.innerText = value;
-        row.appendChild(cell);
-      });
+ history.forEach(item=>{
 
-    area.appendChild(row);
-  });
-}
+  const row=document.createElement("tr");
 
-function makeResult() {
-  const number = Math.floor(Math.random() * 10);
-  const color = getColour(number);
-  const size = number >= 5 ? "BIG" : "SMALL";
-
-  let message = "आपका चुनाव पूरा नहीं हुआ।";
-
-  if (selectedColor && selectedSize) {
-    message =
-      "Colour: " +
-      (selectedColor === color ? "सही" : "गलत") +
-      " | Size: " +
-      (selectedSize === size ? "सही" : "गलत");
-  }
-
-  document.getElementById("result").innerText =
-    "Number: " + number +
-    " | Colour: " + color +
-    " | Size: " + size +
-    " | " + message;
-
-  history.unshift({
-    round: round,
-    number: number,
-    color: color,
-    size: size
+  [item.round,item.number,item.color,item.size]
+  .forEach(value=>{
+   const cell=document.createElement("td");
+   cell.innerText=value;
+   row.appendChild(cell);
   });
 
-  history = history.slice(0, 10);
-
-  localStorage.setItem(
-    "gameHistory",
-    JSON.stringify(history)
-  );
-
-  showHistory();
-
-  round++;
-  selectedColor = "";
-  selectedSize = "";
-
-  document.getElementById("choice").innerText =
-    "अगले राउंड के लिए चुनाव करें";
+  area.appendChild(row);
+ });
 }
 
-function updateTimer() {
-  seconds--;
+function makeResult(){
 
-  document.getElementById("timer").innerText =
-    "00:" + String(seconds).padStart(2, "0");
+ const number=Math.floor(Math.random()*10);
+ const color=getColour(number);
+ const size=number>=5?"BIG":"SMALL";
 
-  if (seconds <= 0) {
-    makeResult();
-    seconds = 60;
-  }
+ let message="";
+
+ if(selectedColor){
+  message+="Colour: "+
+   (selectedColor===color?"सही":"गलत")+" | ";
+ }
+
+ if(selectedSize){
+  message+="Size: "+
+   (selectedSize===size?"सही":"गलत");
+ }
+
+ document.getElementById("result").innerText=
+ "Number: "+number+
+ " | "+color+
+ " | "+size+
+ (message?" | "+message:"");
+
+ history.unshift({
+  round:round,
+  number:number,
+  color:color,
+  size:size
+ });
+
+ history=history.slice(0,10);
+
+ localStorage.setItem(
+  "gameHistory",
+  JSON.stringify(history)
+ );
+
+ showHistory();
+
+ round++;
+ selectedColor="";
+ selectedSize="";
+
+ document.getElementById("choice").innerText=
+ "अगले राउंड के लिए चुनाव करें";
+
+ document.getElementById("round").innerText=
+ "Round "+round;
+}
+
+function updateTimer(){
+
+ seconds--;
+
+ document.getElementById("timer").innerText=
+ "00:"+String(seconds).padStart(2,"0");
+
+ if(seconds<=0){
+  makeResult();
+  seconds=60;
+ }
 }
 
 showHistory();
-setInterval(updateTimer, 1000);
-   
+
+setInterval(updateTimer,1000);
+</script>
 
 </body>
 </html>
