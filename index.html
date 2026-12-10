@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colour Prediction Game</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+}
+header {
+  background: #172b48;
+  padding: 22px;
+  font-size: 23px;
+  font-weight: bold;
+}
+.card {
+  background: #1d2d47;
+  margin: 25px 15px;
+  padding: 22px;
+  border-radius: 15px;
+}
+button {
+  border: none;
+  padding: 16px;
+  margin: 7px;
+  border-radius: 10px;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+.green { background: #16a34a; }
+.red { background: #dc2626; }
+.violet { background: #9333ea; }
+.big { background: #2563eb; }
+.small { background: #ea580c; }
+#result {
+  font-size: 24px;
+  margin: 20px;
+  color: #facc15;
+}
+</style>
+</head>
+<body>
+
+<header>🎮 COLOUR GAME</header>
+
+<div class="card">
+  <h2>Welcome to Demo Game</h2>
+  <p>यह केवल मनोरंजन के लिए डेमो गेम है।</p>
+  <h3>अपना कलर चुनें</h3>
+
+  <button class="green" onclick="play('GREEN')">GREEN</button>
+  <button class="red" onclick="play('RED')">RED</button>
+  <button class="violet" onclick="play('VIOLET')">VIOLET</button>
+
+  <h3>Big या Small चुनें</h3>
+  <button class="big" onclick="play('BIG')">BIG</button>
+  <button class="small" onclick="play('SMALL')">SMALL</button>
+
+  <div id="result">आपकी बारी का इंतजार है</div>
+</div>
+
+<script>
+function play(choice) {
+  const colors = ["GREEN", "RED", "VIOLET"];
+  const number = Math.floor(Math.random() * 10);
+  const color = colors[Math.floor(Math.random() * 3)];
+  const size = number >= 5 ? "BIG" : "SMALL";
+
+  document.getElementById("result").innerHTML =
+    "आपका चुनाव: " + choice +
+    "<br>डेमो नंबर: " + number +
+    "<br>डेमो कलर: " + color +
+    "<br>डेमो साइज: " + size;
+}
+</script>
+
+</body>
+</html>
